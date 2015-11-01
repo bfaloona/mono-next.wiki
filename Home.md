@@ -2,9 +2,17 @@
 * [staging site](https://mono-next.herokuapp.com/)
 * [trello board](https://trello.com/b/ideNcy5a/monlogues)
 
-## Testing
+### Database Setup Notes
+* Create the test db: `padrino rake ar:create -e test` 
+* Update the test db from app schema file: `padrino rake ar:schema:load -e test`
+* Configure databases with postgres [pg_restore](http://www.postgresql.org/docs/9.4/static/app-pgrestore.html) or [createdb](http://www.postgresql.org/docs/9.4/static/manage-ag-createdb.html) utilities, or with the [ALTER database](http://www.postgresql.org/docs/9.1/static/sql-alterdatabase.html) command
+  * `pg_restore -d mono_development prod-postgres.dump` to restore from production
+  * `createdb -O postgres mono_test` to create an empty test db
+  * test database owner should be `postgres`
+  * development database owner should be `root`
+* Create the schema file from development db: `padrino rake ar:schema:dump -e development`
+  * This is an anti-pattern; use wisely. Instead, migrations should be used to change the database.
 
-### Setup
-* Create schema file from db: `padrino rake ar:schema:dump -e development`
-* Create test db: `padrino rake ar:create -e test` 
-* Update test db from schema file: `padrino rake ar:schema:load -e test`
+## Testing
+* `bundle exec rake`
+
