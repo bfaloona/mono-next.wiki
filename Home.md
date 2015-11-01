@@ -1,4 +1,4 @@
-## Links
+### Links
 * [staging site](https://mono-next.herokuapp.com/)
 * [trello board](https://trello.com/b/ideNcy5a/monlogues)
 
@@ -13,6 +13,9 @@
 * Create the schema file from development db: `padrino rake ar:schema:dump -e development`
   * This is an anti-pattern; use wisely. Instead, migrations should be used to change the database.
 
-## Testing
+### Testing
 * `bundle exec rake`
 
+### Deployment Notes
+* restore local db to heroku (assuming env variable DATABASE_URL is already set)
+  * `$ PGUSER=localdbuser heroku pg:push mono_development DATABASE_URL --app mono-next`
