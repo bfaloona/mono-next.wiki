@@ -1,6 +1,6 @@
 ## Links
-[staging site](https://mono-next.herokuapp.com/)
-[trello board]()
+* [staging site](https://mono-next.herokuapp.com/)
+* [trello board](https://trello.com/b/ideNcy5a/monlogues)
 
 ## Testing
 
