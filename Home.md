@@ -16,6 +16,15 @@
 ### Testing
 * `bundle exec rake`
 
+### Debugging
+* `bundle exec padrino console` to open application [Pry repl](http://pryrepl.org/)
+  * `help` to display pry help
+  * `Padrino.env` - any ruby code is immediately evaluated and displayed
+  * `cd Monologues::Admin` to change to that object or scope
+    * `Account.count`
+    * `Account.first`
+* `heroku run bundle exec padrino console` - same thing, but in production environment
+
 ### Deployment Notes
 * restore local db to heroku (assuming env variable DATABASE_URL is already set)
   * `$ PGUSER=localdbuser heroku pg:push mono_development DATABASE_URL --app mono-next`
