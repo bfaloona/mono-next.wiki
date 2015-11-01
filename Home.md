@@ -1,4 +1,10 @@
-Welcome to the mono-next wiki!
+## Links
+[staging site](https://mono-next.herokuapp.com/)
+[trello board]()
 
+## Testing
 
-[temporary heroku app](https://still-citadel-3271.herokuapp.com/)
+### Setup
+* Create schema file from db: `padrino rake ar:schema:dump -e development`
+* Create test db: `padrino rake ar:create -e test` 
+* Update test db from schema file: `padrino rake ar:schema:load -e test`
