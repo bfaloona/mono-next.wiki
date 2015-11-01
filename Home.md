@@ -24,6 +24,7 @@
     * `Account.count`
     * `Account.first`
 * `heroku run bundle exec padrino console` - same thing, but in production environment
+* `heroku run bash` - run a shell on heroku in application directory
 
 ### Deployment Notes
 * restore local db to heroku (assuming env variable DATABASE_URL is already set)
