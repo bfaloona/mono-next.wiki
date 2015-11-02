@@ -27,5 +27,21 @@
 * `heroku run bash` - run a shell on heroku in application directory
 
 ### Deployment Notes
-* restore local db to heroku (assuming env variable DATABASE_URL is already set)
-  * `$ PGUSER=localdbuser heroku pg:push mono_development DATABASE_URL --app mono-next`
+restore local db to heroku (assuming env variable DATABASE_URL is already set)
+
+`$ PGUSER=localdbuser heroku pg:push mono_development DATABASE_URL --app mono-next`
+
+***
+
+manage and rollback releases
+
+    $ heroku releases
+    === mono-next Releases
+    v23  Deploy 5cc2036            brandon@faloona.net  2015/11/01 17:06:54 (~ 2m ago)
+    v22  Deploy 5cc2036            brandon@faloona.net  2015/11/01 17:06:24 (~ 3m ago)
+    v21  Deploy 5cc2036            brandon@faloona.net  2015/11/01 17:05:27 (~ 4m ago)
+    ...
+    
+    $ heroku releases:rollback v21
+    Rolling back mono-next... done, v21
+     !    Warning: rollback affects code and config vars; it doesn't add or remove addons. To undo, run: heroku rollback v23
