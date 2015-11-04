@@ -2,7 +2,7 @@ The following monologues (with play and monologue ids in parentheses) are insert
 
 `bundle exec padrino rake db:reset -e test`
 
-To regenerate /test/fixtures/monologues.yml, run:
+That task reads from /test/fixtures/monologues.yml. To regenerate that file, run:
 
 `bundle exec padrino rake export_monos`
 
