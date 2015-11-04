@@ -1,8 +1,8 @@
-The following monologues (with play and monologue ids in parentheses) are inserted into the test db when you run:
+The following monologues (with play and monologue ids in parentheses) are inserted into the test DB when you run:
 
 `bundle exec padrino rake db:reset -e test`
 
-That task reads from /test/fixtures/monologues.yml. To regenerate that file, run:
+That task reads from /test/fixtures/monologues.yml. To create or regenerate that YAML file from your development DB, run:
 
 `bundle exec padrino rake export_monos`
 
