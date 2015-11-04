@@ -27,12 +27,17 @@
 * `$ heroku run bash` - run a shell on heroku in application directory
 
 ### Heroku / Deployment Notes
-* `$ heroku config` to see application config vars
-* restore local db to heroku (assuming env variable DATABASE_URL is already set)
+`$ heroku config` to see application config vars
+
+***
+
+restore local db to heroku (assuming env variable DATABASE_URL is already set)
 
     $ PGUSER=localdbuser heroku pg:push mono_development DATABASE_URL --app mono-next
 
-* manage and rollback releases
+***
+
+manage and rollback releases
 
     $ heroku releases
     === mono-next Releases
