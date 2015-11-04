@@ -3,37 +3,36 @@
 * [trello board](https://trello.com/b/ideNcy5a/monlogues)
 
 ### Database Setup Notes
-* Create the test db: `padrino rake ar:create -e test` 
-* Update the test db from app schema file: `padrino rake ar:schema:load -e test`
+* Create the test db: `$ padrino rake ar:create -e test` 
+* Update the test db from app schema file: `$ padrino rake ar:schema:load -e test`
 * Configure databases with postgres [pg_restore](http://www.postgresql.org/docs/9.4/static/app-pgrestore.html) or [createdb](http://www.postgresql.org/docs/9.4/static/manage-ag-createdb.html) utilities, or with the [ALTER database](http://www.postgresql.org/docs/9.1/static/sql-alterdatabase.html) command
-  * `pg_restore -d mono_development prod-postgres.dump` to restore from production
-  * `createdb -O postgres mono_test` to create an empty test db
-  * test database owner should be `postgres`
-  * development database owner should be `root`
-* Create the schema file from development db: `padrino rake ar:schema:dump -e development`
+  * `$ pg_restore -d mono_development prod-postgres.dump` to restore from production
+  * `$ createdb -O postgres mono_test` to create an empty test db
+  * test database owner should be postgres
+  * development database owner should be root
+* Create the schema file from development db: `$ padrino rake ar:schema:dump -e development`
   * This is an anti-pattern; use wisely. Instead, migrations should be used to change the database.
 
 ### Testing
 * `bundle exec rake`
 
 ### Debugging
-* `bundle exec padrino console` to open application [Pry repl](http://pryrepl.org/)
+* `$ bundle exec padrino console` to open application [Pry repl](http://pryrepl.org/)
   * `help` to display pry help
   * `Padrino.env` - any ruby code is immediately evaluated and displayed
   * `cd Monologues::Admin` to change to that object or scope
     * `Account.count`
     * `Account.first`
-* `heroku run bundle exec padrino console` - same thing, but in production environment
-* `heroku run bash` - run a shell on heroku in application directory
+* `$ heroku run bundle exec padrino console` - same thing, but in production environment
+* `$ heroku run bash` - run a shell on heroku in application directory
 
-### Deployment Notes
-restore local db to heroku (assuming env variable DATABASE_URL is already set)
+### Heroku / Deployment Notes
+* `$ heroku config` to see application config vars
+* restore local db to heroku (assuming env variable DATABASE_URL is already set)
 
 `$ PGUSER=localdbuser heroku pg:push mono_development DATABASE_URL --app mono-next`
 
-***
-
-manage and rollback releases
+* manage and rollback releases
 
     $ heroku releases
     === mono-next Releases
