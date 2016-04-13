@@ -15,6 +15,12 @@
 
 ### Testing
 * `bundle exec rake`
+* `bundle exec guard`
+
+#### Capybara browser tests
+* Located in `test/features/`
+* [Capybara homepage](https://github.com/jnicklas/capybara)
+* [Selenium chromedriver](https://sites.google.com/a/chromium.org/chromedriver/getting-started)
 
 ### Debugging
 * `$ bundle exec padrino console` to open application [Pry repl](http://pryrepl.org/)
