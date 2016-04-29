@@ -23,6 +23,7 @@
 * [Selenium chromedriver](https://sites.google.com/a/chromium.org/chromedriver/getting-started)
 
 ### Debugging
+* `$ bundle exec padrino rake routes` - display the routes that padrino knows about
 * `$ bundle exec padrino console` to open application [Pry repl](http://pryrepl.org/)
   * `help` to display pry help
   * `Padrino.env` - any ruby code is immediately evaluated and displayed
